@@ -1,0 +1,136 @@
+---
+import { getSocialLinks, site } from '../data/site';
+
+const links = getSocialLinks();
+---
+
+<section id="connect" class="section-pad connect" aria-labelledby="connect-title">
+  <div class="container-shell connect__panel glass reveal">
+    <div class="connect__glow" aria-hidden="true"></div>
+    <div class="connect__copy">
+      <p class="eyebrow">Connect</p>
+      <h2 id="connect-title" class="section-title">{site.connect.title}</h2>
+      <p class="section-lead">{site.connect.description}</p>
+    </div>
+
+    <ul class="connect__links">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              class:list={[
+                'connect__link',
+                link.label === 'GitHub' && 'connect__link--primary',
+              ]}
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="connect__link-label">
+                <span class="connect__link-kicker">Open</span>
+                {link.label}
+              </span>
+              <span class="connect__link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .connect__panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 1.75rem;
+    padding: clamp(1.6rem, 4vw, 2.6rem);
+    border-radius: 1.4rem;
+  }
+
+  .connect__glow {
+    position: absolute;
+    inset: auto -10% -40% 40%;
+    height: 70%;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--color-lime) 22%, transparent),
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+
+  .connect__copy,
+  .connect__links {
+    position: relative;
+    z-index: 1;
+  }
+
+  .connect__links {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .connect__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.2rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+    background: color-mix(in oklab, white 3%, transparent);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .connect__link:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
+    background: color-mix(in oklab, var(--color-lime) 8%, transparent);
+    box-shadow: 0 0 30px -12px color-mix(in oklab, var(--color-lime) 45%, transparent);
+  }
+
+  .connect__link--primary {
+    border-color: color-mix(in oklab, var(--color-lime) 35%, transparent);
+    background: color-mix(in oklab, var(--color-lime) 10%, transparent);
+  }
+
+  .connect__link-label {
+    display: grid;
+    gap: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .connect__link-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+  }
+
+  .connect__link-arrow {
+    font-size: 1.15rem;
+    color: var(--color-lime);
+  }
+
+  @media (min-width: 860px) {
+    .connect__panel {
+      grid-template-columns: 1.2fr 0.9fr;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+</style>

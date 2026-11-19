@@ -1,0 +1,88 @@
+---
+import { featuredProjects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+const byId = Object.fromEntries(featuredProjects.map((p) => [p.id, p]));
+const docuvoice = byId['docuvoice'];
+const aftershow = byId['aftershow'];
+const solpagos = byId['solpagos'];
+const portal = byId['portal-oracular'];
+---
+
+<section id="work" class="section-pad work" aria-labelledby="work-title">
+  <div class="container-shell">
+    <header class="work__header reveal">
+      <p class="eyebrow">Selected Work</p>
+      <h2 id="work-title" class="section-title">Projects worth opening a tab for.</h2>
+      <p class="section-lead">
+        Featured builds across AI tooling, Solana experiments and product-shaped prototypes.
+      </p>
+    </header>
+
+    <div class="bento">
+      {
+        docuvoice && (
+          <div class="bento__item bento__item--hero reveal">
+            <ProjectCard project={docuvoice} size="hero" />
+          </div>
+        )
+      }
+      {
+        aftershow && (
+          <div class="bento__item bento__item--half reveal reveal-delay-1">
+            <ProjectCard project={aftershow} size="half" />
+          </div>
+        )
+      }
+      {
+        solpagos && (
+          <div class="bento__item bento__item--half reveal reveal-delay-2">
+            <ProjectCard project={solpagos} size="half" />
+          </div>
+        )
+      }
+      {
+        portal && (
+          <div class="bento__item bento__item--wide reveal reveal-delay-1">
+            <ProjectCard project={portal} size="wide" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+<hr class="section-divider container-shell" />
+
+<style>
+  .work__header {
+    display: grid;
+    gap: 0.9rem;
+    margin-bottom: clamp(1.85rem, 4vw, 2.75rem);
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .bento__item {
+    min-width: 0;
+  }
+
+  @media (min-width: 900px) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .bento__item--hero,
+    .bento__item--wide {
+      grid-column: 1 / -1;
+    }
+
+    .bento__item--half {
+      grid-column: span 6;
+    }
+  }
+</style>

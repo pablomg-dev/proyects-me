@@ -1,0 +1,366 @@
+---
+import type { Project } from '../types/project';
+import { statusLabel } from '../types/project';
+import ProjectVisual from './ProjectVisual.astro';
+
+type Props = {
+  project: Project;
+  size?: 'hero' | 'half' | 'wide' | 'lab';
+};
+
+const { project, size = 'half' } = Astro.props;
+const hasDemo = Boolean(project.demoUrl);
+const hasGithub = Boolean(project.githubUrl);
+const extraLinks = project.links ?? [];
+const isHero = size === 'hero';
+const isLab = size === 'lab';
+const isPortal = project.visual === 'portal';
+const isFeaturedVisual = isHero || size === 'wide';
+
+const badgeClass = isPortal
+  ? 'chip-gold'
+  : project.visual === 'docuvoice'
+    ? 'chip-cyan'
+    : project.visual === 'aftershow'
+      ? 'chip-violet'
+      : project.visual === 'solpagos'
+        ? 'chip-lime'
+        : project.visual === 'subtitle'
+          ? 'chip-cyan'
+          : 'chip-violet';
+
+const badgeLabel = isPortal
+  ? 'Private Case Study'
+  : isLab
+    ? 'Experimental'
+    : project.category;
+---
+
+<article
+  class:list={[
+    'bento-card',
+    `bento-card--${size}`,
+    `bento-card--${project.visual}`,
+    isPortal && 'bento-card--portal',
+  ]}
+>
+  <div class="bento-card__media">
+    <ProjectVisual
+      name={project.name}
+      visual={project.visual}
+      compact={isLab}
+      featured={isFeaturedVisual}
+      image={project.image}
+    />
+  </div>
+
+  <div class="bento-card__body">
+    <div class="bento-card__meta">
+      <span class:list={['chip', badgeClass]}>{badgeLabel}</span>
+      {
+        !isPortal && !isLab && (
+          <span class="bento-card__status">{statusLabel[project.status]}</span>
+        )
+      }
+      {
+        isLab && (
+          <span class="bento-card__status">{statusLabel[project.status]}</span>
+        )
+      }
+    </div>
+
+    <h3 class="bento-card__title">{project.name}</h3>
+    <p class="bento-card__description">{project.description}</p>
+
+    {
+      project.context && (
+        <p class="bento-card__context">{project.context}</p>
+      )
+    }
+
+    <ul class="bento-card__tech" aria-label="Technologies">
+      {
+        project.technologies.map((tech) => (
+          <li>{tech}</li>
+        ))
+      }
+    </ul>
+
+    {
+      (hasDemo || hasGithub || extraLinks.length > 0) && (
+        <div class="bento-card__actions">
+          {hasDemo && (
+            <a
+              class="btn btn-primary btn-sm"
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Demo
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {hasGithub && (
+            <a
+              class="btn btn-ghost btn-sm"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          )}
+          {extraLinks.map((link) => (
+            <a
+              class="btn btn-ghost btn-sm"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .bento-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    border: 1px solid color-mix(in oklab, white 8%, transparent);
+    background:
+      linear-gradient(165deg, color-mix(in oklab, white 6%, transparent), transparent 40%),
+      color-mix(in oklab, var(--color-ink-elevated) 88%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--color-lime) 28%, transparent);
+    box-shadow:
+      var(--shadow-card),
+      0 0 40px -18px color-mix(in oklab, var(--color-lime) 35%, transparent);
+  }
+
+  .bento-card--docuvoice:hover {
+    border-color: color-mix(in oklab, var(--color-cyan) 35%, transparent);
+    box-shadow:
+      var(--shadow-card),
+      0 0 42px -16px color-mix(in oklab, var(--color-violet) 40%, transparent);
+  }
+
+  .bento-card--aftershow:hover {
+    border-color: color-mix(in oklab, var(--color-violet) 40%, transparent);
+  }
+
+  .bento-card--solpagos:hover {
+    border-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
+  }
+
+  .bento-card--portal {
+    background:
+      linear-gradient(145deg, color-mix(in oklab, #d7a4ff 10%, transparent), transparent 42%),
+      linear-gradient(180deg, color-mix(in oklab, var(--color-gold) 6%, transparent), transparent 50%),
+      color-mix(in oklab, var(--color-ink-elevated) 90%, transparent);
+  }
+
+  .bento-card--portal:hover {
+    border-color: color-mix(in oklab, var(--color-gold) 40%, transparent);
+    box-shadow:
+      var(--shadow-card),
+      0 0 42px -16px color-mix(in oklab, #d7a4ff 40%, transparent);
+  }
+
+  .bento-card--hero .bento-card__media :global(.pvis),
+  .bento-card--hero .bento-card__media :global(.pvis--featured) {
+    aspect-ratio: 21 / 9;
+    min-height: 240px;
+  }
+
+  .bento-card__media {
+    border-bottom: 1px solid color-mix(in oklab, white 6%, transparent);
+  }
+
+  .bento-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.2rem 1.25rem 1.35rem;
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .bento-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .bento-card__status {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+  }
+
+  .bento-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+
+  .bento-card--hero .bento-card__title {
+    font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  }
+
+  .bento-card--lab .bento-card__title {
+    font-size: 1.12rem;
+  }
+
+  .bento-card__description {
+    margin: 0;
+    width: 100%;
+    color: var(--color-fog);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip;
+  }
+
+  .bento-card__context {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    border-left: 2px solid color-mix(in oklab, var(--color-violet) 55%, transparent);
+    background: color-mix(in oklab, var(--color-violet) 8%, transparent);
+    color: var(--color-mist);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+
+  .bento-card--portal .bento-card__context {
+    border-left-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
+    background: color-mix(in oklab, var(--color-gold) 8%, transparent);
+  }
+
+  .bento-card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bento-card__tech li {
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.4rem;
+    border: 1px solid color-mix(in oklab, white 8%, transparent);
+    background: color-mix(in oklab, white 2.5%, transparent);
+    color: var(--color-mist);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+  }
+
+  .bento-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .bento-card--lab {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 900px) {
+    .bento-card--hero .bento-card__media :global(.pvis),
+    .bento-card--hero .bento-card__media :global(.pvis--featured) {
+      aspect-ratio: 24 / 9;
+      min-height: 280px;
+    }
+
+    .bento-card--hero .bento-card__body {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      grid-template-areas:
+        'meta meta'
+        'title title'
+        'desc actions'
+        'context actions'
+        'tech actions';
+      column-gap: 1.5rem;
+      row-gap: 0.85rem;
+      align-items: start;
+      padding: 1.45rem 1.5rem 1.55rem;
+    }
+
+    .bento-card--hero .bento-card__meta {
+      grid-area: meta;
+    }
+
+    .bento-card--hero .bento-card__title {
+      grid-area: title;
+    }
+
+    .bento-card--hero .bento-card__description {
+      grid-area: desc;
+    }
+
+    .bento-card--hero .bento-card__context {
+      grid-area: context;
+    }
+
+    .bento-card--hero .bento-card__tech {
+      grid-area: tech;
+    }
+
+    .bento-card--hero .bento-card__actions {
+      grid-area: actions;
+      flex-direction: column;
+      align-items: stretch;
+      margin-top: 0;
+      padding-top: 0;
+      justify-self: stretch;
+    }
+
+    .bento-card--lab {
+      display: grid;
+      grid-template-columns: minmax(12rem, 0.85fr) 1.2fr;
+      align-items: stretch;
+    }
+
+    .bento-card--lab .bento-card__media {
+      border-bottom: 0;
+      border-right: 1px solid color-mix(in oklab, white 6%, transparent);
+    }
+
+    .bento-card--lab .bento-card__media :global(.pvis) {
+      height: 100%;
+      min-height: 220px;
+      aspect-ratio: unset;
+    }
+  }
+</style>

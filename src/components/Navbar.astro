@@ -1,0 +1,295 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="nav">
+  <div class="container-shell nav__inner">
+    <a class="nav__brand" href="#top" aria-label={`${site.name} home`}>
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="25"
+            height="25"
+            rx="7"
+            stroke="currentColor"
+            stroke-opacity="0.35"
+          ></rect>
+          <circle cx="9" cy="10" r="2.2" fill="var(--color-lime)"></circle>
+          <path
+            d="M7 18.5h14M7 21.5h8"
+            stroke="var(--color-violet)"
+            stroke-width="1.6"
+            stroke-linecap="round"></path>
+          <path
+            d="M14 7.5h5.5a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5H14l-3 2.5V16.5H9.5A2.5 2.5 0 0 1 7 14v-4a2.5 2.5 0 0 1 2.5-2.5H14z"
+            stroke="var(--color-lime)"
+            stroke-width="1.5"
+            opacity="0.9"></path>
+        </svg>
+      </span>
+      <span class="nav__name">{site.name}</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary" data-nav-links>
+      {
+        site.nav.map((item) => (
+          <a class="nav__link" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        class="nav__github-mobile btn btn-primary btn-sm"
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+    </nav>
+
+    <div class="nav__end">
+      <a
+        class="nav__github btn btn-ghost btn-sm"
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <span class="nav__toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const links = document.querySelector('[data-nav-links]');
+  if (toggle && links) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      links.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+    });
+
+    links.querySelectorAll('a').forEach((anchor) => {
+      anchor.addEventListener('click', () => setOpen(false));
+    });
+  }
+</script>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid color-mix(in oklab, white 6%, transparent);
+    background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.15rem;
+  }
+
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    z-index: 2;
+  }
+
+  .nav__mark {
+    display: grid;
+    place-items: center;
+    color: var(--color-fog);
+    flex-shrink: 0;
+  }
+
+  .nav__name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .nav__link {
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    color: var(--color-mist);
+    font-size: 0.9rem;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .nav__link:hover {
+    color: var(--color-paper);
+    background: color-mix(in oklab, white 5%, transparent);
+  }
+
+  .nav__end {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    z-index: 2;
+  }
+
+  .nav__github {
+    display: none;
+  }
+
+  .nav__github-mobile {
+    margin-top: 0.5rem;
+    width: fit-content;
+  }
+
+  .nav__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    border: 1px solid color-mix(in oklab, white 12%, transparent);
+    background: color-mix(in oklab, white 3%, transparent);
+    color: var(--color-paper);
+    cursor: pointer;
+  }
+
+  .nav__toggle-bars,
+  .nav__toggle-bars::before,
+  .nav__toggle-bars::after {
+    display: block;
+    width: 1rem;
+    height: 1.5px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .nav__toggle-bars {
+    position: relative;
+  }
+
+  .nav__toggle-bars::before,
+  .nav__toggle-bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .nav__toggle-bars::before {
+    top: -5px;
+  }
+
+  .nav__toggle-bars::after {
+    top: 5px;
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-bars {
+    background: transparent;
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-bars::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-bars::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 767px) {
+    .nav__links {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 5.5rem 1.5rem 2rem;
+      background: color-mix(in oklab, var(--color-ink) 94%, transparent);
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 200ms ease,
+        visibility 200ms ease;
+    }
+
+    .nav__links.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .nav__link {
+      font-size: 1.35rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      padding: 0.7rem 0.2rem;
+      color: var(--color-paper);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .nav__links {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+
+    .nav__github {
+      display: inline-flex;
+    }
+
+    .nav__github-mobile {
+      display: none;
+    }
+
+    .nav__toggle {
+      display: none;
+    }
+  }
+</style>

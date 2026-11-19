@@ -1,0 +1,677 @@
+---
+import type { ProjectVisual as VisualKind } from '../types/project';
+
+type Props = {
+  name: string;
+  visual: VisualKind;
+  compact?: boolean;
+  image?: string;
+  featured?: boolean;
+};
+
+const { name, visual, compact = false, image, featured = false } = Astro.props;
+const waveBars = Array.from({ length: 28 }, (_, i) => i);
+---
+
+<div
+  class:list={[
+    'pvis',
+    !image && `pvis--${visual}`,
+    compact && 'pvis--lab',
+    featured && 'pvis--featured',
+  ]}
+  aria-hidden={image ? undefined : 'true'}
+>
+  {
+    image ? (
+      <img
+        src={image}
+        alt={`Screenshot of ${name}`}
+        width="960"
+        height="600"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <>
+        <div class="pvis__grid"></div>
+        <div class="pvis__glow"></div>
+
+        {visual === 'docuvoice' && (
+          <div class="scene scene-audio">
+            <div class="player">
+              <div class="player__disc"></div>
+              <div class="player__meta">
+                <span>README.md</span>
+                <span>03:42</span>
+              </div>
+              <div class="waveform">
+                {waveBars.map((i) => (
+                  <span style={`--i: ${i};`} />
+                ))}
+              </div>
+            </div>
+            <div class="doc-stack">
+              <span /><span /><span />
+            </div>
+          </div>
+        )}
+
+        {visual === 'aftershow' && (
+          <div class="scene scene-ticket">
+            <div class="ticket ticket--back"></div>
+            <div class="ticket ticket--front">
+              <div class="ticket__chip">NFT</div>
+              <div class="ticket__row"></div>
+              <div class="ticket__row ticket__row--short"></div>
+              <div class="ticket__qr"></div>
+            </div>
+            <div class="chain-dots">
+              <span /><span /><span />
+            </div>
+          </div>
+        )}
+
+        {visual === 'solpagos' && (
+          <div class="scene scene-pay">
+            <div class="pay-link">
+              <span class="pay-link__proto">sol://</span>
+              <span class="pay-link__path">pay/usdc</span>
+            </div>
+            <div class="wallet">
+              <div class="wallet__coin">$</div>
+              <div class="wallet__lines">
+                <span /><span />
+              </div>
+            </div>
+            <div class="sol-mark">◎</div>
+          </div>
+        )}
+
+        {visual === 'portal' && (
+          <div class="scene scene-oracle">
+            <div class="oracle-ring oracle-ring--a"></div>
+            <div class="oracle-ring oracle-ring--b"></div>
+            <div class="oracle-core"></div>
+            <div class="oracle-glyph">◇</div>
+            <div class="oracle-dust">
+              <span /><span /><span /><span />
+            </div>
+          </div>
+        )}
+
+        {visual === 'subtitle' && (
+          <div class="scene scene-subs">
+            <div class="vid-frame">
+              <div class="vid-caption">subtitle track · editable</div>
+            </div>
+            <div class="srt-chip">.SRT</div>
+          </div>
+        )}
+
+        {visual === 'stockmind' && (
+          <div class="scene scene-agent">
+            <div class="agent-chart"></div>
+            <div class="agent-pulse"></div>
+            <div class="agent-badge">agent</div>
+          </div>
+        )}
+
+        <div class="pvis__caption">
+          <span class="pvis__code">{visual}</span>
+          <span class="pvis__title">{name}</span>
+        </div>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .pvis {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #090d14;
+    white-space: normal;
+  }
+
+  .pvis--featured {
+    aspect-ratio: 21 / 10;
+    min-height: 220px;
+  }
+
+  .pvis--lab {
+    aspect-ratio: 16 / 11;
+    min-height: 140px;
+  }
+
+  .pvis img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pvis__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in oklab, white 4%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, white 4%, transparent) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(circle at 35% 40%, black, transparent 72%);
+    opacity: 0.4;
+  }
+
+  .pvis__glow {
+    position: absolute;
+    width: 55%;
+    height: 55%;
+    border-radius: 50%;
+    filter: blur(42px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .pvis__caption {
+    position: absolute;
+    inset: auto 1rem 1rem 1rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pvis__code {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+  }
+
+  .pvis__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .pvis--docuvoice .pvis__glow {
+    top: -12%;
+    right: 5%;
+    background: var(--color-violet);
+  }
+
+  .scene-audio .player {
+    position: absolute;
+    left: 8%;
+    right: 28%;
+    top: 22%;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-cyan) 30%, transparent);
+    background: color-mix(in oklab, var(--color-ink-elevated) 75%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .player__disc {
+    position: absolute;
+    right: -1.2rem;
+    top: -1.2rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklab, var(--color-violet) 50%, white);
+    background:
+      radial-gradient(circle at 40% 35%, #ddd6fe, transparent 45%),
+      radial-gradient(circle, #2e1065, #0f172a 70%);
+    box-shadow: 0 0 24px color-mix(in oklab, var(--color-violet) 35%, transparent);
+    animation: spin-slow 10s linear infinite;
+  }
+
+  .player__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--color-cyan);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.7rem;
+  }
+
+  .waveform {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 2.4rem;
+  }
+
+  .waveform span {
+    flex: 1;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--color-cyan), var(--color-violet));
+    height: calc(28% + (var(--i) * 2.2%));
+    opacity: 0.85;
+    animation: wave 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 40ms);
+  }
+
+  .doc-stack {
+    position: absolute;
+    right: 8%;
+    top: 28%;
+    width: 4.2rem;
+    height: 5.2rem;
+  }
+
+  .doc-stack span {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.45rem;
+    border: 1px solid color-mix(in oklab, white 14%, transparent);
+    background: color-mix(in oklab, white 4%, #10161f);
+  }
+
+  .doc-stack span:nth-child(1) {
+    transform: translate(8px, -8px) rotate(6deg);
+    opacity: 0.45;
+  }
+
+  .doc-stack span:nth-child(2) {
+    transform: translate(4px, -4px) rotate(3deg);
+    opacity: 0.7;
+  }
+
+  .pvis--aftershow .pvis__glow {
+    bottom: -20%;
+    left: 15%;
+    background: var(--color-violet);
+  }
+
+  .scene-ticket .ticket {
+    position: absolute;
+    width: 9.5rem;
+    height: 5.6rem;
+    border-radius: 0.85rem;
+    border: 1px solid color-mix(in oklab, var(--color-violet) 45%, white);
+  }
+
+  .ticket--back {
+    top: 24%;
+    right: 18%;
+    background: color-mix(in oklab, var(--color-violet) 18%, #12141f);
+    transform: rotate(14deg);
+    opacity: 0.55;
+  }
+
+  .ticket--front {
+    top: 30%;
+    right: 12%;
+    padding: 0.7rem;
+    background:
+      linear-gradient(135deg, color-mix(in oklab, var(--color-violet) 28%, transparent), transparent),
+      #14121f;
+    transform: rotate(8deg);
+    box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.85);
+  }
+
+  .ticket__chip {
+    display: inline-flex;
+    padding: 0.15rem 0.4rem;
+    border-radius: 999px;
+    background: var(--color-violet-soft);
+    color: color-mix(in oklab, var(--color-violet) 80%, white);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ticket__row {
+    margin-top: 0.55rem;
+    height: 0.28rem;
+    width: 70%;
+    border-radius: 999px;
+    background: color-mix(in oklab, white 18%, transparent);
+  }
+
+  .ticket__row--short {
+    width: 45%;
+    margin-top: 0.35rem;
+  }
+
+  .ticket__qr {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px dashed color-mix(in oklab, white 30%, transparent);
+    border-radius: 0.2rem;
+  }
+
+  .chain-dots {
+    position: absolute;
+    left: 12%;
+    bottom: 34%;
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .chain-dots span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-violet);
+    opacity: 0.7;
+    box-shadow: 0 0 10px var(--color-violet);
+  }
+
+  .pvis--solpagos .pvis__glow {
+    top: 10%;
+    left: 20%;
+    background: var(--color-lime);
+  }
+
+  .pay-link {
+    position: absolute;
+    top: 28%;
+    left: 10%;
+    right: 12%;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--color-lime) 35%, transparent);
+    background: color-mix(in oklab, var(--color-lime) 8%, #0d1218);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .pay-link__proto {
+    color: var(--color-lime);
+  }
+
+  .pay-link__path {
+    color: var(--color-fog);
+  }
+
+  .wallet {
+    position: absolute;
+    left: 12%;
+    bottom: 28%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.8rem;
+    border: 1px solid color-mix(in oklab, white 10%, transparent);
+    background: color-mix(in oklab, var(--color-ink-elevated) 80%, transparent);
+  }
+
+  .wallet__coin {
+    width: 1.8rem;
+    height: 1.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #d9f99d, #4d7c0f 70%);
+    color: #052e16;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .wallet__lines {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .wallet__lines span {
+    display: block;
+    height: 0.28rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, white 16%, transparent);
+  }
+
+  .wallet__lines span:first-child {
+    width: 3.4rem;
+  }
+
+  .wallet__lines span:last-child {
+    width: 2.2rem;
+  }
+
+  .sol-mark {
+    position: absolute;
+    right: 14%;
+    top: 42%;
+    font-size: 2rem;
+    color: var(--color-lime);
+    opacity: 0.55;
+    text-shadow: 0 0 20px color-mix(in oklab, var(--color-lime) 50%, transparent);
+  }
+
+  .pvis--portal .pvis__glow {
+    top: -10%;
+    left: 40%;
+    background: #d7a4ff;
+  }
+
+  .oracle-ring {
+    position: absolute;
+    top: 42%;
+    left: 58%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in oklab, #d7a4ff 50%, transparent);
+    transform: translate(-50%, -50%);
+  }
+
+  .oracle-ring--a {
+    width: 8.5rem;
+    height: 8.5rem;
+    box-shadow: 0 0 0 14px color-mix(in oklab, #d7a4ff 7%, transparent);
+    animation: spin-slow 22s linear infinite;
+  }
+
+  .oracle-ring--b {
+    width: 5.2rem;
+    height: 5.2rem;
+    border-color: color-mix(in oklab, var(--color-gold) 55%, transparent);
+    animation: spin-slow 14s linear infinite reverse;
+  }
+
+  .oracle-core {
+    position: absolute;
+    top: 42%;
+    left: 58%;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #fff7ed, #e8c872 40%, transparent 70%);
+    box-shadow: 0 0 30px color-mix(in oklab, var(--color-gold) 55%, transparent);
+  }
+
+  .oracle-glyph {
+    position: absolute;
+    top: 22%;
+    left: 18%;
+    font-size: 1.6rem;
+    color: var(--color-gold);
+    opacity: 0.7;
+  }
+
+  .oracle-dust span {
+    position: absolute;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: #d7a4ff;
+    opacity: 0.7;
+  }
+
+  .oracle-dust span:nth-child(1) {
+    top: 30%;
+    left: 30%;
+  }
+  .oracle-dust span:nth-child(2) {
+    top: 55%;
+    left: 22%;
+  }
+  .oracle-dust span:nth-child(3) {
+    top: 25%;
+    right: 18%;
+  }
+  .oracle-dust span:nth-child(4) {
+    bottom: 30%;
+    right: 28%;
+  }
+
+  .pvis--subtitle .pvis__glow {
+    right: -10%;
+    bottom: -15%;
+    background: var(--color-cyan);
+  }
+
+  .vid-frame {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 24%;
+    height: 42%;
+    border-radius: 0.7rem;
+    border: 1px solid color-mix(in oklab, var(--color-cyan) 30%, transparent);
+    background: linear-gradient(180deg, #0b1220, #111827);
+  }
+
+  .vid-caption {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 12%;
+    padding: 0.4rem 0.55rem;
+    border-radius: 0.35rem;
+    background: color-mix(in oklab, black 55%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--color-cyan);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  .srt-chip {
+    position: absolute;
+    top: 18%;
+    right: 12%;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.4rem;
+    border: 1px solid color-mix(in oklab, var(--color-cyan) 40%, transparent);
+    color: var(--color-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+  }
+
+  .pvis--stockmind .pvis__glow {
+    top: -15%;
+    left: -5%;
+    background: #fbbf24;
+  }
+
+  .agent-chart {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 30%;
+    height: 36%;
+    background:
+      linear-gradient(180deg, transparent, color-mix(in oklab, #fbbf24 12%, transparent)),
+      linear-gradient(
+        105deg,
+        transparent 0 18%,
+        color-mix(in oklab, #fbbf24 70%, white) 18% 19%,
+        transparent 19% 34%,
+        color-mix(in oklab, #fbbf24 70%, white) 34% 35%,
+        transparent 35% 52%,
+        color-mix(in oklab, #fbbf24 70%, white) 52% 53%,
+        transparent 53% 70%,
+        color-mix(in oklab, #fbbf24 70%, white) 70% 71%,
+        transparent 71%
+      );
+    border-bottom: 1px solid color-mix(in oklab, white 12%, transparent);
+    clip-path: polygon(
+      0 70%,
+      18% 55%,
+      34% 62%,
+      52% 35%,
+      70% 48%,
+      85% 22%,
+      100% 30%,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .agent-pulse {
+    position: absolute;
+    top: 26%;
+    left: 14%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #fbbf24;
+    box-shadow: 0 0 0 0 color-mix(in oklab, #fbbf24 50%, transparent);
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+
+  .agent-badge {
+    position: absolute;
+    top: 22%;
+    right: 12%;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, #fbbf24 40%, transparent);
+    color: #fbbf24;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, #fbbf24 45%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 14px transparent;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .pvis--featured {
+      min-height: 280px;
+    }
+  }
+</style>
