@@ -1,379 +1,145 @@
 ---
 import { site } from '../data/site';
-
-const { hero } = site;
 ---
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container-shell hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow reveal">{hero.eyebrow}</p>
-      <h1 id="hero-title" class="hero__title reveal reveal-delay-1">
-        Building things at the intersection of
-        <span class="text-accent-lime">AI</span>,
-        <span class="text-accent-violet">Web3</span> &
-        <span class="text-accent-cyan">software</span>.
-      </h1>
-      <p class="hero__description reveal reveal-delay-2">
-        {hero.description}
-      </p>
+<section class="hero" aria-labelledby="hero-brand">
+  <div class="container-shell hero__inner hero-motion">
+    <p class="mono-label hero__kicker">{site.hero.kicker}</p>
 
-      <ul class="hero__tags reveal reveal-delay-2" aria-label="Focus areas">
-        {
-          hero.tags.map((tag) => (
-            <li>
-              <span class="chip chip-lime">{tag}</span>
-            </li>
-          ))
-        }
-      </ul>
+    <h1 id="hero-brand" class="hero__brand">{site.brandMark}</h1>
 
-      <div class="hero__actions reveal reveal-delay-3">
-        <a class="btn btn-primary" href={hero.primaryCta.href}>
-          {hero.primaryCta.label}
-        </a>
-        <a
-          class="btn btn-ghost"
-          href={hero.secondaryCta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {hero.secondaryCta.label}
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <p class="hero__manifesto">{site.hero.manifesto}</p>
+    <p class="hero__support">{site.hero.support}</p>
+
+    <div class="hero__domains" role="group" aria-label="Archive domains">
+      {
+        site.domains.map((domain) => (
+          <button
+            type="button"
+            class:list={['hero__domain', domain === 'all' && 'is-active']}
+            data-domain-filter={domain}
+            aria-pressed={domain === 'all' ? 'true' : 'false'}
+          >
+            {domain === 'all' ? 'All' : domain}
+          </button>
+        ))
+      }
     </div>
-
-    <aside class="hero__lab reveal reveal-delay-2" aria-label="Personal Dev Lab">
-      <div class="hero__lab-glow" aria-hidden="true"></div>
-
-      <div class="hero__orbit" aria-hidden="true">
-        <div class="hero__ring hero__ring--outer"></div>
-        <div class="hero__ring hero__ring--mid"></div>
-        <div class="hero__core">
-          <span class="hero__core-label">LAB</span>
-          <span class="hero__core-sub">ONLINE</span>
-        </div>
-        <span class="hero__float hero__float--ai">AI</span>
-        <span class="hero__float hero__float--web3">WEB3</span>
-        <span class="hero__float hero__float--tools">TOOLS</span>
-        <span class="hero__node hero__node--1"></span>
-        <span class="hero__node hero__node--2"></span>
-        <span class="hero__node hero__node--3"></span>
-      </div>
-
-      <div class="hero__terminal glass" aria-hidden="true">
-        <div class="hero__terminal-bar">
-          <span></span><span></span><span></span>
-          <em>dev-lab.sh</em>
-        </div>
-        <pre><code><span class="c-lime">$</span> explore --stack ai,web3,tools
-<span class="c-mist">→</span> building in public
-<span class="c-cyan">✓</span> experiment loop active</code></pre>
-      </div>
-    </aside>
   </div>
 </section>
-<hr class="section-divider container-shell" />
+<hr class="rule container-shell" />
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-domain-filter]');
+  const rows = () => document.querySelectorAll<HTMLElement>('[data-project-domain]');
+
+  const setFilter = (domain: string) => {
+    buttons.forEach((btn) => {
+      const active = btn.dataset.domainFilter === domain;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    rows().forEach((row) => {
+      const match = domain === 'all' || row.dataset.projectDomain === domain;
+      row.hidden = !match;
+    });
+
+    const empty = document.querySelector<HTMLElement>('[data-index-empty]');
+    if (empty) {
+      const visible = [...rows()].some((row) => !row.hidden);
+      empty.hidden = visible;
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setFilter(btn.dataset.domainFilter ?? 'all');
+    });
+  });
+</script>
 
 <style>
   .hero {
-    position: relative;
-    padding-block: clamp(3.25rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4.5rem);
+    padding-block: clamp(2.75rem, 8vw, 5rem) clamp(2rem, 5vw, 3.25rem);
   }
 
-  .hero__grid {
+  .hero__inner {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 4rem);
-    align-items: center;
+    gap: 1.1rem;
+    max-width: 42rem;
   }
 
-  .hero__copy {
-    max-width: 40rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero__title {
-    margin: 1.1rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.35rem, 6.2vw, 4.15rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
-    color: var(--color-paper);
-  }
-
-  .hero__description {
-    margin: 1.35rem 0 0;
-    max-width: 34rem;
-    color: var(--color-mist);
-    font-size: clamp(1.02rem, 2vw, 1.14rem);
-    line-height: 1.7;
-  }
-
-  .hero__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.55rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 1.9rem;
-  }
-
-  .hero__lab {
-    position: relative;
-    width: min(100%, 26rem);
-    justify-self: center;
-    min-height: 22rem;
-  }
-
-  .hero__lab-glow {
-    position: absolute;
-    inset: 8% 5% 18%;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, color-mix(in oklab, var(--color-lime) 28%, transparent), transparent 62%),
-      radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--color-violet) 30%, transparent), transparent 55%);
-    filter: blur(8px);
-    animation: lab-breathe 5.5s ease-in-out infinite;
-  }
-
-  .hero__orbit {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    max-width: 22rem;
-    margin-inline: auto;
-  }
-
-  .hero__ring {
-    position: absolute;
-    inset: 12%;
-    border-radius: 50%;
-    border: 1px solid color-mix(in oklab, white 12%, transparent);
-  }
-
-  .hero__ring--outer {
-    inset: 4%;
-    border-color: color-mix(in oklab, var(--color-violet) 35%, transparent);
-    box-shadow: inset 0 0 40px color-mix(in oklab, var(--color-violet) 10%, transparent);
-    animation: spin-slow 28s linear infinite;
-  }
-
-  .hero__ring--mid {
-    border-style: dashed;
-    border-color: color-mix(in oklab, var(--color-lime) 35%, transparent);
-    animation: spin-slow 18s linear infinite reverse;
-  }
-
-  .hero__core {
-    position: absolute;
-    inset: 32%;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    border-radius: 50%;
-    border: 1px solid color-mix(in oklab, var(--color-lime) 45%, transparent);
-    background:
-      radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--color-lime) 28%, transparent), transparent 55%),
-      color-mix(in oklab, var(--color-ink-elevated) 85%, transparent);
-    box-shadow:
-      0 0 0 10px color-mix(in oklab, var(--color-lime) 6%, transparent),
-      var(--shadow-glow-lime);
-    backdrop-filter: blur(10px);
-  }
-
-  .hero__core-label {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--color-lime);
-  }
-
-  .hero__core-sub {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
-    color: var(--color-mist);
-  }
-
-  .hero__float {
-    position: absolute;
-    z-index: 2;
-    padding: 0.35rem 0.65rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in oklab, white 12%, transparent);
-    background: color-mix(in oklab, var(--color-ink-elevated) 80%, transparent);
-    backdrop-filter: blur(10px);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    animation: float-y 4.8s ease-in-out infinite;
-  }
-
-  .hero__float--ai {
-    top: 14%;
-    left: 2%;
-    color: var(--color-lime);
-    border-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
-  }
-
-  .hero__float--web3 {
-    top: 22%;
-    right: 0;
-    color: color-mix(in oklab, var(--color-violet) 80%, white);
-    border-color: color-mix(in oklab, var(--color-violet) 45%, transparent);
-    animation-delay: 0.8s;
-  }
-
-  .hero__float--tools {
-    bottom: 28%;
-    left: 6%;
-    color: var(--color-cyan);
-    border-color: color-mix(in oklab, var(--color-cyan) 40%, transparent);
-    animation-delay: 1.4s;
-  }
-
-  .hero__node {
-    position: absolute;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--color-lime);
-    box-shadow: 0 0 12px var(--color-lime);
-  }
-
-  .hero__node--1 {
-    top: 48%;
-    right: 8%;
-    background: var(--color-violet);
-    box-shadow: 0 0 12px var(--color-violet);
-  }
-
-  .hero__node--2 {
-    bottom: 18%;
-    right: 28%;
-    background: var(--color-cyan);
-    box-shadow: 0 0 12px var(--color-cyan);
-  }
-
-  .hero__node--3 {
-    top: 36%;
-    left: 10%;
-  }
-
-  .hero__terminal {
-    position: absolute;
-    left: 4%;
-    right: 4%;
-    bottom: 0;
-    padding: 0.75rem 0.85rem 0.9rem;
-    border-radius: 0.9rem;
-    z-index: 3;
-  }
-
-  .hero__terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-bottom: 0.65rem;
-  }
-
-  .hero__terminal-bar span {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: color-mix(in oklab, white 18%, transparent);
-  }
-
-  .hero__terminal-bar span:nth-child(1) {
-    background: #ff5f57;
-  }
-
-  .hero__terminal-bar span:nth-child(2) {
-    background: #febc2e;
-  }
-
-  .hero__terminal-bar span:nth-child(3) {
-    background: #28c840;
-  }
-
-  .hero__terminal-bar em {
-    margin-left: auto;
-    font-style: normal;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    color: var(--color-mist);
-    letter-spacing: 0.06em;
-  }
-
-  .hero__terminal pre {
+  .hero__brand {
     margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 11.5vw, 5.75rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    color: var(--color-ink);
+  }
+
+  .hero__manifesto {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .hero__support {
+    margin: 0;
+    max-width: 34rem;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .hero__domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+
+  .hero__domain {
+    appearance: none;
+    cursor: pointer;
+    border: 1px solid var(--color-paper-line);
+    background: transparent;
+    color: var(--color-ink-soft);
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    line-height: 1.55;
-    color: var(--color-fog);
-    white-space: pre-wrap;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.7rem;
+    transition:
+      color 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease,
+      transform 160ms ease;
   }
 
-  .c-lime {
-    color: var(--color-lime);
+  .hero__domain:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink-faint);
   }
 
-  .c-cyan {
-    color: var(--color-cyan);
+  .hero__domain:active {
+    transform: scale(0.98);
   }
 
-  .c-mist {
-    color: var(--color-mist);
+  .hero__domain.is-active {
+    color: var(--color-paper);
+    background: var(--color-ink);
+    border-color: var(--color-ink);
   }
 
-  @keyframes spin-slow {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes float-y {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  @keyframes lab-breathe {
-    0%,
-    100% {
-      opacity: 0.75;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.04);
-    }
-  }
-
-  @media (min-width: 960px) {
-    .hero__grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
-      gap: 3.5rem;
-    }
-
-    .hero__lab {
-      justify-self: end;
-      min-height: 26rem;
+  @media (prefers-reduced-motion: reduce) {
+    .hero__domain:active {
+      transform: none;
     }
   }
 </style>

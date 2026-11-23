@@ -8,8 +8,8 @@ const links = getSocialLinks();
 <footer class="footer">
   <div class="container-shell footer__inner">
     <div>
-      <p class="footer__brand">{site.name}</p>
-      <p class="footer__note">Independent developer · Building in public</p>
+      <p class="footer__brand">{site.brandMark}</p>
+      <p class="footer__note">{site.footer.note}</p>
     </div>
 
     <nav class="footer__nav" aria-label="Footer">
@@ -26,14 +26,20 @@ const links = getSocialLinks();
       }
     </nav>
 
-    <p class="footer__copy">© {year} {site.shortName}</p>
+    <div class="footer__end">
+      <a class="footer__top btn-text" href="#top">
+        Top
+        <span aria-hidden="true">↑</span>
+      </a>
+      <p class="footer__copy">© {year} {site.shortName}</p>
+    </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding-block: 2.25rem 2.75rem;
-    border-top: 1px solid color-mix(in oklab, white 5%, transparent);
+    padding-block: 2rem 2.75rem;
+    border-top: 1px solid var(--color-paper-line);
   }
 
   .footer__inner {
@@ -44,6 +50,7 @@ const links = getSocialLinks();
   .footer__brand {
     margin: 0;
     font-family: var(--font-display);
+    font-size: 1.05rem;
     font-weight: 700;
     letter-spacing: -0.03em;
   }
@@ -51,7 +58,7 @@ const links = getSocialLinks();
   .footer__note,
   .footer__copy {
     margin: 0.35rem 0 0;
-    color: var(--color-mist);
+    color: var(--color-ink-faint);
     font-size: 0.86rem;
   }
 
@@ -62,13 +69,25 @@ const links = getSocialLinks();
   }
 
   .footer__nav a {
-    color: var(--color-fog);
-    font-size: 0.9rem;
+    color: var(--color-ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
     transition: color 160ms ease;
   }
 
   .footer__nav a:hover {
-    color: var(--color-lime);
+    color: var(--color-oxide);
+  }
+
+  .footer__end {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+  }
+
+  .footer__top:hover {
+    transform: translateY(-2px);
   }
 
   @media (min-width: 720px) {
@@ -78,9 +97,19 @@ const links = getSocialLinks();
       gap: 2rem;
     }
 
+    .footer__end {
+      justify-items: end;
+      justify-self: end;
+    }
+
     .footer__copy {
       margin: 0;
-      justify-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer__top:hover {
+      transform: none;
     }
   }
 </style>

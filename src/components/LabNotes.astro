@@ -1,0 +1,265 @@
+---
+import { site } from '../data/site';
+
+const { notes } = site;
+---
+
+<section id="notes" class="section-pad notes" aria-labelledby="notes-title">
+  <div class="container-shell notes__layout">
+    <header class="notes__header js-reveal">
+      <p class="mono-label">Working notes</p>
+      <h2 id="notes-title" class="notes__title">{notes.title}</h2>
+      <p class="notes__lead">{notes.body}</p>
+    </header>
+
+    <div class="notes__body">
+      <div class="notes__threads js-reveal js-reveal-delay-1" aria-label="Open threads">
+        <p class="mono-label notes__block-label">Open threads</p>
+        <ul class="notes__thread-list">
+          {
+            notes.threads.map((thread) => (
+              <li class:list={['notes__thread', thread.status === 'active' && 'is-active']}>
+                <span class="notes__thread-status" aria-hidden="true">
+                  <span class="notes__pulse"></span>
+                </span>
+                <div class="notes__thread-copy">
+                  <div class="notes__thread-top">
+                    <span class="notes__thread-label">{thread.label}</span>
+                    <span class="notes__thread-badge">{thread.status}</span>
+                  </div>
+                  <p class="notes__thread-detail">{thread.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        notes.entries.length > 0 && (
+          <div class="notes__log-wrap js-reveal js-reveal-delay-2">
+            <p class="mono-label notes__block-label">Recent log</p>
+            <ol class="notes__log">
+              {notes.entries.map((entry) => (
+                <li class="notes__log-item">
+                  <time class="notes__date" datetime={entry.date}>
+                    {entry.date}
+                  </time>
+                  <p class="notes__entry">{entry.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+<hr class="rule container-shell" />
+
+<style>
+  .notes__layout {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .notes__header {
+    display: grid;
+    gap: 0.55rem;
+    max-width: 36rem;
+  }
+
+  .notes__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .notes__lead {
+    margin: 0.35rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .notes__body {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .notes__block-label {
+    margin: 0 0 0.85rem;
+  }
+
+  .notes__thread-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .notes__thread {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    gap: 0.85rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-paper-line);
+  }
+
+  .notes__thread-status {
+    display: grid;
+    place-items: start center;
+    padding-top: 0.45rem;
+  }
+
+  .notes__pulse {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-ink-faint);
+    opacity: 0.55;
+  }
+
+  .notes__thread.is-active .notes__pulse {
+    background: var(--color-oxide);
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-oxide) 45%, transparent);
+    animation: note-pulse 2s ease-out infinite;
+  }
+
+  .notes__thread-copy {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .notes__thread-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+  }
+
+  .notes__thread-label {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .notes__thread-badge {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .notes__thread.is-active .notes__thread-badge {
+    color: var(--color-oxide);
+  }
+
+  .notes__thread-detail {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .notes__log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-paper-line);
+  }
+
+  .notes__log-item {
+    position: relative;
+    padding: 1rem 0 1rem 1rem;
+    border-bottom: 1px solid var(--color-paper-line);
+  }
+
+  .notes__log-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.15rem;
+    bottom: 1.15rem;
+    width: 2px;
+    background: var(--color-paper-line);
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 420ms ease;
+  }
+
+  .notes__log-wrap.is-visible .notes__log-item::before,
+  .notes__log-item:hover::before {
+    transform: scaleY(1);
+    background: var(--color-oxide);
+  }
+
+  .notes__log-wrap.is-visible .notes__log-item:nth-child(1)::before {
+    transition-delay: 80ms;
+  }
+
+  .notes__log-wrap.is-visible .notes__log-item:nth-child(2)::before {
+    transition-delay: 160ms;
+  }
+
+  .notes__log-wrap.is-visible .notes__log-item:nth-child(3)::before {
+    transition-delay: 240ms;
+  }
+
+  .notes__date {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-oxide);
+  }
+
+  .notes__entry {
+    margin: 0.35rem 0 0;
+    color: var(--color-ink-soft);
+    line-height: 1.55;
+  }
+
+  @keyframes note-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-oxide) 45%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 8px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .notes__layout {
+      grid-template-columns: minmax(12rem, 0.75fr) minmax(0, 1.25fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .notes__thread.is-active .notes__pulse {
+      animation: none;
+    }
+
+    .notes__log-item::before {
+      transform: scaleY(1);
+      transition: none;
+    }
+  }
+</style>

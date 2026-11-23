@@ -9,7 +9,33 @@ type Props = {
 
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = site.canonicalUrl.trim() || undefined;
-const ogImage = canonical ? new URL('/og-default.png', canonical).toString() : undefined;
+const ogImage = canonical
+  ? new URL('/og-default.png', canonical).toString()
+  : undefined;
+const twitterHandle = site.social.x.includes('x.com/')
+  ? `@${site.social.x.split('/').filter(Boolean).pop()}`
+  : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: site.name,
+      alternateName: site.brandMark,
+      description: site.description,
+      ...(canonical ? { url: canonical } : {}),
+      inLanguage: site.locale,
+    },
+    {
+      '@type': 'Person',
+      name: site.name,
+      url: canonical || undefined,
+      jobTitle: 'Independent Developer',
+      sameAs: [site.github, site.social.x, site.social.linkedin].filter(Boolean),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -21,7 +47,9 @@ const ogImage = canonical ? new URL('/og-default.png', canonical).toString() : u
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#07090d" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#171B19" />
+    <meta name="color-scheme" content="dark" />
 
     {canonical && <link rel="canonical" href={canonical} />}
 
@@ -29,12 +57,15 @@ const ogImage = canonical ? new URL('/og-default.png', canonical).toString() : u
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
 
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
+    {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -42,35 +73,19 @@ const ogImage = canonical ? new URL('/og-default.png', canonical).toString() : u
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@380;450;560;650&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,85..125,400..700;1,85..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <div class="site-atmosphere" aria-hidden="true">
-      <div class="site-atmosphere__grid"></div>
-      <div class="site-atmosphere__noise"></div>
-    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script>
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && revealEls.length) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            }
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-        );
-        revealEls.forEach((el) => observer.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-      }
+      import { initScrollReveal } from '../scripts/motion';
+
+      initScrollReveal();
     </script>
   </body>
 </html>
@@ -81,11 +96,11 @@ const ogImage = canonical ? new URL('/og-default.png', canonical).toString() : u
     left: 1rem;
     top: -3rem;
     z-index: 100;
-    padding: 0.6rem 0.9rem;
-    border-radius: 0.5rem;
-    background: var(--color-lime);
-    color: var(--color-ink);
-    font-weight: 560;
+    padding: 0.55rem 0.85rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     transition: top 160ms ease;
   }
 

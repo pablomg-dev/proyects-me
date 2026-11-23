@@ -1,3 +1,5 @@
+import { archiveDomains } from '../types/project';
+
 export type NavLink = {
   label: string;
   href: string;
@@ -9,11 +11,26 @@ export type SocialLink = {
   external?: boolean;
 };
 
-export type ExploringContent = {
+export type LabNote = {
+  /** Short label shown in the notes header. */
   title: string;
+  /** Main note body — keep factual. */
   body: string;
+  /** Optional mono footnote. Leave empty to hide. */
   footnote: string;
-  tags: string[];
+  /** Active workstreams currently open. */
+  threads: Array<{
+    label: string;
+    detail: string;
+    status: 'active' | 'paused';
+  }>;
+  /**
+   * Dated log entries — add manually as work happens.
+   */
+  entries: Array<{
+    date: string;
+    text: string;
+  }>;
 };
 
 /**
@@ -23,12 +40,16 @@ export type ExploringContent = {
  */
 export const site = {
   name: 'Pablo MG Dev',
-  shortName: 'Pablo MG',
-  tagline: 'Personal Dev Lab',
-  title: 'Pablo MG Dev — Independent Developer',
+  shortName: 'Pablo MG Dev',
+  brandMark: 'PABLO MG DEV',
+  tagline: 'Digital Lab Archive',
+  title: 'Pablo MG Dev — Digital Lab Archive',
   description:
-    'Independent developer exploring AI, Web3 and software through experiments and products.',
-  /** Leave empty until a definitive domain is ready. */
+    'Personal archive of experiments in AI, Web3, creative coding and software by Pablo MG Dev.',
+  /**
+   * Production site URL (no trailing slash), e.g. 'https://pablomg.dev'.
+   * Required for canonical, Open Graph image URLs, and sitemap.
+   */
   canonicalUrl: '' as string,
   locale: 'en',
   github: 'https://github.com/pablomg-dev',
@@ -36,38 +57,76 @@ export const site = {
     /**
      * X / Twitter profile URL.
      * Leave empty to hide the X link in Connect / Footer.
-     * Example: 'https://x.com/your-handle'
      */
-    x: '' as string,
+    x: 'https://x.com/W3Paul',
+    /**
+     * LinkedIn profile URL.
+     * Leave empty to hide the LinkedIn link in Connect / Footer.
+     */
+    linkedin: 'https://www.linkedin.com/in/pablomg-developer/',
   },
   nav: [
-    { label: 'Work', href: '#work' },
-    { label: 'Labs', href: '#labs' },
-    { label: 'Exploring', href: '#exploring' },
-    { label: 'Connect', href: '#connect' },
+    { label: 'Index', href: '#index' },
+    { label: 'Notes', href: '#notes' },
+    { label: 'Out', href: '#out' },
   ] satisfies NavLink[],
   hero: {
-    eyebrow: 'Independent Developer · Building in Public',
-    title: 'Building things at the intersection of AI, Web3 & software.',
-    description:
-      'Exploring ideas, building products, experimenting with AI and decentralized technologies.',
-    tags: ['AI', 'Web3', 'Developer Tools'] as const,
-    primaryCta: { label: 'Explore projects', href: '#work' },
-    secondaryCta: {
-      label: 'GitHub',
-      href: 'https://github.com/pablomg-dev',
-    },
+    kicker: 'Digital Lab Archive',
+    manifesto:
+      'A working archive of experiments across AI, Web3, creative coding and software.',
+    support:
+      'Projects, prototypes and research notes — kept here as they are, not dressed up as a product gallery.',
   },
-  exploring: {
-    title: 'Currently exploring.',
-    body: 'AI agents, voice interfaces, developer tools and the Solana ecosystem.',
-    footnote: 'Building, testing, breaking and learning along the way.',
-    tags: ['AI agents', 'Voice UI', 'Dev tools', 'Solana'],
-  } satisfies ExploringContent,
+  domains: ['all', ...archiveDomains] as const,
+  specimen: {
+    label: 'Focus',
+  },
+  index: {
+    title: 'Index',
+    lead: 'Everything currently in the archive, ordered as a register.',
+  },
+  notes: {
+    title: 'Lab notes',
+    body: 'A short log of what is open right now — separate from the Index, which keeps finished or catalogued work.',
+    footnote: '',
+    threads: [
+      {
+        label: 'Voice + docs',
+        detail: 'DocuVoice — README-to-podcast flows and multi-voice narration.',
+        status: 'active',
+      },
+      {
+        label: 'Solana payments',
+        detail: 'Solpagos — USDC payment links on Devnet.',
+        status: 'active',
+      },
+      {
+        label: 'Agent loops',
+        detail: 'StockMind — experimental trading-agent dashboard research.',
+        status: 'paused',
+      },
+    ],
+    entries: [
+      {
+        date: '2026-11-23',
+        text: 'Reframed this site as a Digital Lab Archive — Focus, Index, and live notes instead of a card gallery.',
+      },
+      {
+        date: '2026-11',
+        text: 'Portal Oracular — Anna Luna shipped for a client; live site public, source kept private.',
+      },
+      {
+        date: '2026-10',
+        text: 'Aftershow prototype for Solana Graveyard Hackathon — ticket → on-chain collectible on Devnet.',
+      },
+    ],
+  } satisfies LabNote,
   connect: {
-    title: "Let's connect.",
-    description:
-      'Always open to connecting with developers, builders and people exploring new technologies.',
+    title: 'Out',
+    description: 'Find me on GitHub, X and LinkedIn.',
+  },
+  footer: {
+    note: 'Independent Developer · Digital Lab Archive',
   },
 } as const;
 
@@ -84,6 +143,14 @@ export function getSocialLinks(): SocialLink[] {
     links.push({
       label: 'X',
       href: site.social.x.trim(),
+      external: true,
+    });
+  }
+
+  if (site.social.linkedin.trim()) {
+    links.push({
+      label: 'LinkedIn',
+      href: site.social.linkedin.trim(),
       external: true,
     });
   }

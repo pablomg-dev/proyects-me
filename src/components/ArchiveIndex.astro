@@ -1,0 +1,312 @@
+---
+import { site } from '../data/site';
+import { archiveProjects } from '../data/projects';
+import { statusLabel } from '../types/project';
+
+const rows = archiveProjects.map((project, index) => ({
+  ...project,
+  number: String(index + 1).padStart(2, '0'),
+}));
+---
+
+<section id="index" class="section-pad archive" aria-labelledby="index-title">
+  <div class="container-shell">
+    <header class="archive__header js-reveal">
+      <p class="mono-label">Register</p>
+      <h2 id="index-title" class="archive__title">{site.index.title}</h2>
+      <p class="archive__lead">{site.index.lead}</p>
+    </header>
+
+    <div class="archive__table">
+      <div class="archive__head js-reveal" aria-hidden="true">
+        <span>#</span>
+        <span>Project</span>
+        <span>Domain</span>
+        <span>Status</span>
+        <span></span>
+      </div>
+
+      {
+        rows.map((project, i) => (
+          <article
+            class:list={[
+              'archive__row',
+              'js-reveal',
+              i < 3 && `js-reveal-delay-${Math.min(i + 1, 3)}`,
+            ]}
+            data-project-domain={project.domain}
+          >
+            <span class="archive__num">{project.number}</span>
+            <div class="archive__project">
+              <h3 class="archive__name">{project.name}</h3>
+              <p class="archive__desc">{project.description}</p>
+              {project.context && (
+                <p class="archive__context">{project.context}</p>
+              )}
+              <p class="archive__tech">{project.technologies.join(' · ')}</p>
+              {(project.demoUrl ||
+                project.githubUrl ||
+                (project.links?.length ?? 0) > 0) && (
+                <div class="archive__actions">
+                  {project.demoUrl && (
+                    <a
+                      class="btn-text btn-text--accent"
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Demo
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      class="btn-text"
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {project.links?.map((link) => (
+                    <a
+                      class="btn-text"
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            <span class="archive__domain">{project.domain}</span>
+            <span class="archive__status">{statusLabel[project.status]}</span>
+            <span class="archive__mark" aria-hidden="true">
+              {project.specimen ? '◆' : project.featured ? '·' : ''}
+            </span>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="archive__empty mono-label" data-index-empty hidden>
+      No projects in this domain yet.
+    </p>
+  </div>
+</section>
+<hr class="rule container-shell" />
+
+<style>
+  .archive__header {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+    max-width: 36rem;
+  }
+
+  .archive__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .archive__lead {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .archive__table {
+    display: grid;
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .archive__head,
+  .archive__row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem 1rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--color-paper-line);
+  }
+
+  .archive__row {
+    position: relative;
+    padding-inline: 0.55rem;
+    margin-inline: -0.55rem;
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .archive__row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 2px;
+    background: var(--color-oxide);
+    transform: scaleY(0);
+    transform-origin: center top;
+    transition: transform 220ms ease;
+  }
+
+  .archive__row:hover,
+  .archive__row:focus-within {
+    background: var(--color-oxide-soft);
+    transform: translateX(3px);
+  }
+
+  .archive__row:hover::before,
+  .archive__row:focus-within::before {
+    transform: scaleY(1);
+  }
+
+  .archive__row:hover .archive__name,
+  .archive__row:focus-within .archive__name {
+    color: var(--color-oxide);
+  }
+
+  .archive__row:hover .archive__desc,
+  .archive__row:focus-within .archive__desc {
+    color: var(--color-ink);
+  }
+
+  .archive__head {
+    padding-block: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .archive__head span:nth-child(n + 3) {
+    display: none;
+  }
+
+  .archive__num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-ink-faint);
+    padding-top: 0.25rem;
+    transition: color 180ms ease;
+  }
+
+  .archive__row:hover .archive__num,
+  .archive__row:focus-within .archive__num {
+    color: var(--color-oxide);
+  }
+
+  .archive__project {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .archive__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    transition: color 180ms ease;
+  }
+
+  .archive__desc,
+  .archive__context,
+  .archive__tech {
+    margin: 0;
+  }
+
+  .archive__desc {
+    color: var(--color-ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    transition: color 180ms ease;
+  }
+
+  .archive__context {
+    color: var(--color-ink-faint);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .archive__tech {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-faint);
+  }
+
+  .archive__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.1rem;
+    margin-top: 0.35rem;
+  }
+
+  .archive__domain,
+  .archive__status,
+  .archive__mark {
+    display: none;
+  }
+
+  .archive__empty {
+    margin: 1.5rem 0 0;
+  }
+
+  @media (min-width: 860px) {
+    .archive__head,
+    .archive__row {
+      grid-template-columns: 3rem minmax(0, 1.6fr) 6.5rem 9rem 1.5rem;
+      align-items: start;
+      gap: 1rem 1.25rem;
+    }
+
+    .archive__head span:nth-child(n + 3) {
+      display: block;
+    }
+
+    .archive__domain,
+    .archive__status,
+    .archive__mark {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding-top: 0.35rem;
+    }
+
+    .archive__domain {
+      text-transform: uppercase;
+      color: var(--color-oxide);
+    }
+
+    .archive__status {
+      color: var(--color-ink-faint);
+    }
+
+    .archive__mark {
+      text-align: right;
+      color: var(--color-oxide);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive__row:hover,
+    .archive__row:focus-within {
+      transform: none;
+    }
+  }
+</style>

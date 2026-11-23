@@ -4,13 +4,12 @@ import { getSocialLinks, site } from '../data/site';
 const links = getSocialLinks();
 ---
 
-<section id="connect" class="section-pad connect" aria-labelledby="connect-title">
-  <div class="container-shell connect__panel glass reveal">
-    <div class="connect__glow" aria-hidden="true"></div>
+<section id="out" class="section-pad connect" aria-labelledby="connect-title">
+  <div class="container-shell connect__layout js-reveal">
     <div class="connect__copy">
-      <p class="eyebrow">Connect</p>
-      <h2 id="connect-title" class="section-title">{site.connect.title}</h2>
-      <p class="section-lead">{site.connect.description}</p>
+      <p class="mono-label">Channels</p>
+      <h2 id="connect-title" class="connect__title">{site.connect.title}</h2>
+      <p class="connect__lead">{site.connect.description}</p>
     </div>
 
     <ul class="connect__links">
@@ -18,19 +17,13 @@ const links = getSocialLinks();
         links.map((link) => (
           <li>
             <a
-              class:list={[
-                'connect__link',
-                link.label === 'GitHub' && 'connect__link--primary',
-              ]}
+              class="connect__link"
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
             >
-              <span class="connect__link-label">
-                <span class="connect__link-kicker">Open</span>
-                {link.label}
-              </span>
-              <span class="connect__link-arrow" aria-hidden="true">↗</span>
+              <span>{link.label}</span>
+              <span class="connect__arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))
@@ -40,39 +33,46 @@ const links = getSocialLinks();
 </section>
 
 <style>
-  .connect__panel {
-    position: relative;
-    overflow: hidden;
+  .connect {
+    padding-bottom: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  .connect__layout {
     display: grid;
     gap: 1.75rem;
-    padding: clamp(1.6rem, 4vw, 2.6rem);
-    border-radius: 1.4rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--color-ink);
   }
 
-  .connect__glow {
-    position: absolute;
-    inset: auto -10% -40% 40%;
-    height: 70%;
-    background: radial-gradient(
-      circle,
-      color-mix(in oklab, var(--color-lime) 22%, transparent),
-      transparent 65%
-    );
-    pointer-events: none;
-  }
-
-  .connect__copy,
-  .connect__links {
-    position: relative;
-    z-index: 1;
-  }
-
-  .connect__links {
+  .connect__copy {
     display: grid;
-    gap: 0.8rem;
+    gap: 0.65rem;
+    max-width: 28rem;
+  }
+
+  .connect__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .connect__lead {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .connect__links {
     margin: 0;
     padding: 0;
     list-style: none;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-paper-line);
   }
 
   .connect__link {
@@ -80,57 +80,53 @@ const links = getSocialLinks();
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.05rem 1.2rem;
-    border-radius: 1rem;
-    border: 1px solid color-mix(in oklab, white 10%, transparent);
-    background: color-mix(in oklab, white 3%, transparent);
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      background-color 180ms ease,
-      box-shadow 180ms ease;
-  }
-
-  .connect__link:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
-    background: color-mix(in oklab, var(--color-lime) 8%, transparent);
-    box-shadow: 0 0 30px -12px color-mix(in oklab, var(--color-lime) 45%, transparent);
-  }
-
-  .connect__link--primary {
-    border-color: color-mix(in oklab, var(--color-lime) 35%, transparent);
-    background: color-mix(in oklab, var(--color-lime) 10%, transparent);
-  }
-
-  .connect__link-label {
-    display: grid;
-    gap: 0.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-paper-line);
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.03em;
+    transition:
+      color 160ms ease,
+      transform 160ms ease;
   }
 
-  .connect__link-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-mist);
+  .connect__links li:last-child .connect__link {
+    border-bottom: 0;
   }
 
-  .connect__link-arrow {
-    font-size: 1.15rem;
-    color: var(--color-lime);
+  .connect__arrow {
+    transition: transform 180ms ease;
+  }
+
+  .connect__link:hover,
+  .connect__link:focus-visible {
+    color: var(--color-oxide);
+    transform: translateX(3px);
+  }
+
+  .connect__link:hover .connect__arrow,
+  .connect__link:focus-visible .connect__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .connect__link:hover,
+    .connect__link:focus-visible {
+      transform: none;
+    }
+
+    .connect__link:hover .connect__arrow,
+    .connect__link:focus-visible .connect__arrow {
+      transform: none;
+    }
   }
 
   @media (min-width: 860px) {
-    .connect__panel {
-      grid-template-columns: 1.2fr 0.9fr;
-      align-items: end;
+    .connect__layout {
+      grid-template-columns: 1fr 0.9fr;
       gap: 3rem;
+      align-items: center;
     }
   }
 </style>

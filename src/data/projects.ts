@@ -7,6 +7,7 @@ export const projects: Project[] = [
     description:
       'Turn GitHub documentation into navigable audio podcasts with multiple AI-generated voices.',
     category: 'AI / Developer Tools',
+    domain: 'AI',
     technologies: ['Next.js', 'TypeScript', 'ElevenLabs', 'FFmpeg'],
     status: 'live',
     context: 'Also available as an Agensi Skill — README to Podcast.',
@@ -20,6 +21,7 @@ export const projects: Project[] = [
     ],
     visual: 'docuvoice',
     featured: true,
+    specimen: true,
   },
   {
     id: 'aftershow',
@@ -27,6 +29,7 @@ export const projects: Project[] = [
     description:
       "Your event ticket doesn't disappear. It becomes a permanent on-chain collectible and part of your cultural passport.",
     category: 'Solana / Web3 / NFTs',
+    domain: 'Web3',
     technologies: [
       'Next.js',
       'TypeScript',
@@ -49,6 +52,7 @@ export const projects: Project[] = [
     description:
       'Create payment links and receive USDC directly through compatible Solana wallets.',
     category: 'Solana / Fintech / Web3',
+    domain: 'Web3',
     technologies: [
       'Next.js',
       'React',
@@ -59,6 +63,7 @@ export const projects: Project[] = [
     ],
     status: 'experimental',
     context: 'Experimental project using Solana Devnet.',
+    demoUrl: 'https://sol-pagos.vercel.app/',
     githubUrl: 'https://github.com/pablomg-dev/sol-pagos',
     visual: 'solpagos',
     featured: true,
@@ -69,9 +74,12 @@ export const projects: Project[] = [
     description:
       'An interactive oracular experience that combines web development, AI-assisted workflows and a distinctive digital product experience.',
     category: 'AI-assisted Development / Web Experience',
+    domain: 'Creative',
     technologies: ['Astro', 'AI-assisted workflows'],
     status: 'case-study',
-    context: 'Case Study — Private Project. Repository is private; public demo URL pending.',
+    context:
+      'Client project — live site only. Source code is private and not shared.',
+    demoUrl: 'https://elportaloraculardeannaluna.com/',
     visual: 'portal',
     featured: true,
   },
@@ -81,6 +89,7 @@ export const projects: Project[] = [
     description:
       'An automatic video subtitler powered by Groq Whisper AI, with editable subtitles and SRT export.',
     category: 'AI / Audio & Video',
+    domain: 'AI',
     technologies: ['Next.js', 'TypeScript', 'Groq Whisper', 'FFmpeg.wasm'],
     status: 'live',
     demoUrl: 'https://video-subtitle-mvp.vercel.app',
@@ -94,6 +103,7 @@ export const projects: Project[] = [
     description:
       'An experimental AI trading agent with a real-time dashboard, technical indicators and Kraken integration.',
     category: 'AI Agents / Experimental Automation',
+    domain: 'Experiments',
     technologies: [
       'Python',
       'FastAPI',
@@ -111,5 +121,15 @@ export const projects: Project[] = [
   },
 ];
 
+/** Homepage Specimen — set `specimen: true` on exactly one project. */
+export const specimenProject =
+  projects.find((project) => project.specimen) ?? projects[0];
+
+/** Full archive index (includes the specimen). */
+export const archiveProjects = projects;
+
+/** @deprecated Prefer archiveProjects — kept for compatibility. */
 export const featuredProjects = projects.filter((project) => project.featured);
+
+/** @deprecated Prefer archiveProjects — kept for compatibility. */
 export const labProjects = projects.filter((project) => !project.featured);

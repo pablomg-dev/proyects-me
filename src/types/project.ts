@@ -5,6 +5,13 @@ export type ProjectStatus =
   | 'case-study'
   | 'private';
 
+export type ProjectDomain =
+  | 'AI'
+  | 'Web3'
+  | 'Creative'
+  | 'Software'
+  | 'Experiments';
+
 export type ProjectCategory =
   | 'AI / Developer Tools'
   | 'Solana / Web3 / NFTs'
@@ -32,6 +39,8 @@ export type Project = {
   name: string;
   description: string;
   category: ProjectCategory;
+  /** Archive domain used for filtering on the homepage. */
+  domain: ProjectDomain;
   technologies: string[];
   status: ProjectStatus;
   context?: string;
@@ -41,7 +50,13 @@ export type Project = {
   /** Optional path under /images/projects/ for a real screenshot later */
   image?: string;
   visual: ProjectVisual;
+  /** Kept for compatibility; used for secondary emphasis in the index. */
   featured: boolean;
+  /**
+   * When true, this project is the homepage Specimen.
+   * Only one project should have specimen: true.
+   */
+  specimen?: boolean;
 };
 
 export const statusLabel: Record<ProjectStatus, string> = {
@@ -51,3 +66,11 @@ export const statusLabel: Record<ProjectStatus, string> = {
   'case-study': 'Case Study · Private',
   private: 'Private',
 };
+
+export const archiveDomains: ProjectDomain[] = [
+  'AI',
+  'Web3',
+  'Creative',
+  'Software',
+  'Experiments',
+];

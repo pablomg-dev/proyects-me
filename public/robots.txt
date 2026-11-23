@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# When a production domain is set in site.canonicalUrl / astro.config site,
+# add: Sitemap: https://YOUR-DOMAIN/sitemap-index.xml

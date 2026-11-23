@@ -1,63 +1,8 @@
 ---
-import { labProjects } from '../data/projects';
-import ProjectCard from './ProjectCard.astro';
+/**
+ * @deprecated Labs are now part of ArchiveIndex.
+ * Kept so older imports keep working.
+ */
 ---
 
-<section id="labs" class="section-pad labs" aria-labelledby="labs-title">
-  <div class="container-shell">
-    <header class="labs__header reveal">
-      <p class="eyebrow">Experiments / Labs</p>
-      <h2 id="labs-title" class="section-title">Smaller bets. Faster loops.</h2>
-      <p class="section-lead">
-        Prototypes and research builds where the goal is learning velocity, not polish.
-      </p>
-    </header>
-
-    <div class="labs__grid">
-      {
-        labProjects.map((project, index) => (
-          <div class:list={['reveal', index === 1 && 'reveal-delay-1']}>
-            <ProjectCard project={project} size="lab" />
-          </div>
-        ))
-      }
-    </div>
-  </div>
-</section>
-<hr class="section-divider container-shell" />
-
-<style>
-  .labs {
-    position: relative;
-  }
-
-  .labs::before {
-    content: '';
-    position: absolute;
-    inset: 8% 0 auto;
-    height: 45%;
-    background: radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in oklab, var(--color-cyan) 8%, transparent),
-      transparent 70%
-    );
-    pointer-events: none;
-  }
-
-  .labs__header {
-    display: grid;
-    gap: 0.9rem;
-    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
-  }
-
-  .labs__grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  @media (min-width: 900px) {
-    .labs__grid {
-      gap: 1.15rem;
-    }
-  }
-</style>
+<!-- Labs merged into the archive register. -->
