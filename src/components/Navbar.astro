@@ -1,15 +1,21 @@
 ---
-import { site } from '../data/site';
+import { getSite, localeHomePath } from '../data/site';
+import { locales, resolveLocale, t } from '../i18n/ui';
+
+const locale = resolveLocale(Astro.currentLocale);
+const site = getSite(locale);
+const copy = t(locale);
+const homeHref = localeHomePath(locale);
 ---
 
 <header class="nav">
   <div class="container-shell nav__inner">
-    <a class="nav__brand" href="#top" aria-label={`${site.name} home`}>
+    <a class="nav__brand" href={homeHref} aria-label={`${site.name} ${copy.homeAria}`}>
       <span class="nav__brand-name">{site.brandMark}</span>
       <span class="nav__brand-tag">{site.tagline}</span>
     </a>
 
-    <nav class="nav__links" aria-label="Primary" data-nav-links id="mobile-nav">
+    <nav class="nav__links" aria-label={copy.navAria} data-nav-links id="mobile-nav">
       {
         site.nav.map((item) => (
           <a class="nav__link" href={item.href}>
@@ -17,27 +23,39 @@ import { site } from '../data/site';
           </a>
         ))
       }
-      <a
-        class="nav__github-mobile btn-text"
-        href={site.github}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="nav__lang nav__lang--mobile" role="group" aria-label={copy.langSwitcherAria}>
+        {
+          locales.map((lang) => (
+            <a
+              class:list={['nav__lang-link', lang === locale && 'is-active']}
+              href={localeHomePath(lang)}
+              lang={lang}
+              hreflang={lang}
+              aria-current={lang === locale ? 'page' : undefined}
+            >
+              {lang.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
     </nav>
 
     <div class="nav__end">
-      <a
-        class="nav__github btn-text"
-        href={site.github}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="nav__lang" role="group" aria-label={copy.langSwitcherAria}>
+        {
+          locales.map((lang) => (
+            <a
+              class:list={['nav__lang-link', lang === locale && 'is-active']}
+              href={localeHomePath(lang)}
+              lang={lang}
+              hreflang={lang}
+              aria-current={lang === locale ? 'page' : undefined}
+            >
+              {lang.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
       <button
         class="nav__toggle"
         type="button"
@@ -45,7 +63,7 @@ import { site } from '../data/site';
         aria-controls="mobile-nav"
         data-nav-toggle
       >
-        <span class="sr-only">Menu</span>
+        <span class="sr-only">{copy.menu}</span>
         <span class="nav__toggle-bars" aria-hidden="true"></span>
       </button>
     </div>
@@ -166,13 +184,41 @@ import { site } from '../data/site';
     z-index: 2;
   }
 
-  .nav__github {
+  .nav__lang {
     display: none;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
   }
 
-  .nav__github-mobile {
-    margin-top: 1rem;
-    width: fit-content;
+  .nav__lang--mobile {
+    display: flex;
+    margin-top: 1.25rem;
+    gap: 0.55rem;
+  }
+
+  .nav__lang-link {
+    color: var(--color-ink-faint);
+    padding: 0.2rem 0.15rem;
+    transition: color 160ms ease;
+  }
+
+  .nav__lang-link:hover,
+  .nav__lang-link:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .nav__lang-link.is-active {
+    color: var(--color-ink);
+  }
+
+  .nav__lang-link:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.35rem;
+    color: var(--color-paper-line);
+    pointer-events: none;
   }
 
   .nav__toggle {
@@ -279,6 +325,10 @@ import { site } from '../data/site';
       padding-block: 0.65rem;
       color: var(--color-ink);
     }
+
+    .nav__end .nav__lang {
+      display: inline-flex;
+    }
   }
 
   @media (min-width: 768px) {
@@ -288,11 +338,11 @@ import { site } from '../data/site';
       gap: 1.35rem;
     }
 
-    .nav__github {
+    .nav__lang {
       display: inline-flex;
     }
 
-    .nav__github-mobile {
+    .nav__lang--mobile {
       display: none;
     }
 

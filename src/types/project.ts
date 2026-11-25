@@ -1,3 +1,5 @@
+import { defaultLocale, resolveLocale, t, type Locale } from '../i18n/ui';
+
 export type ProjectStatus =
   | 'live'
   | 'prototype'
@@ -59,6 +61,7 @@ export type Project = {
   specimen?: boolean;
 };
 
+/** @deprecated Prefer getStatusLabel(locale) — English labels kept for compatibility. */
 export const statusLabel: Record<ProjectStatus, string> = {
   live: 'Live',
   prototype: 'Prototype · Devnet',
@@ -66,6 +69,13 @@ export const statusLabel: Record<ProjectStatus, string> = {
   'case-study': 'Case Study · Private',
   private: 'Private',
 };
+
+export function getStatusLabel(
+  locale: string | undefined = defaultLocale,
+): Record<ProjectStatus, string> {
+  const lang = resolveLocale(locale) as Locale;
+  return { ...t(lang).projectStatus };
+}
 
 export const archiveDomains: ProjectDomain[] = [
   'AI',

@@ -1,16 +1,32 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { getSite, localeHomePath } from '../data/site';
+import {
+  defaultLocale,
+  localeMeta,
+  locales,
+  resolveLocale,
+  t,
+} from '../i18n/ui';
 
 type Props = {
   title?: string;
   description?: string;
 };
 
+const locale = resolveLocale(Astro.currentLocale);
+const site = getSite(locale);
+const copy = t(locale);
+const meta = localeMeta[locale];
+
 const { title = site.title, description = site.description } = Astro.props;
-const canonical = site.canonicalUrl.trim() || undefined;
-const ogImage = canonical
-  ? new URL('/og-default.png', canonical).toString()
+const canonicalBase = site.canonicalUrl.trim();
+const path = locale === defaultLocale ? '/' : `/${locale}/`;
+const canonical = canonicalBase
+  ? new URL(path, `${canonicalBase}/`).toString()
+  : undefined;
+const ogImage = canonicalBase
+  ? new URL('/og-default.png', `${canonicalBase}/`).toString()
   : undefined;
 const twitterHandle = site.social.x.includes('x.com/')
   ? `@${site.social.x.split('/').filter(Boolean).pop()}`
@@ -25,13 +41,13 @@ const jsonLd = {
       alternateName: site.brandMark,
       description: site.description,
       ...(canonical ? { url: canonical } : {}),
-      inLanguage: site.locale,
+      inLanguage: meta.html,
     },
     {
       '@type': 'Person',
       name: site.name,
-      url: canonical || undefined,
-      jobTitle: 'Independent Developer',
+      url: canonicalBase || undefined,
+      jobTitle: site.jobTitle,
       sameAs: [site.github, site.social.x, site.social.linkedin].filter(Boolean),
     },
   ],
@@ -39,7 +55,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={site.locale}>
+<html lang={meta.html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,12 +68,32 @@ const jsonLd = {
     <meta name="color-scheme" content="dark" />
 
     {canonical && <link rel="canonical" href={canonical} />}
+    {
+      canonicalBase &&
+        locales.map((lang) => (
+          <link
+            rel="alternate"
+            hreflang={localeMeta[lang].html}
+            href={new URL(localeHomePath(lang), `${canonicalBase}/`).toString()}
+          />
+        ))
+    }
+    {
+      canonicalBase && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL('/', `${canonicalBase}/`).toString()}
+        />
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={meta.og} />
+    <meta property="og:locale:alternate" content={meta.alternateOg} />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
 
@@ -80,7 +116,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{copy.skipToContent}</a>
     <slot />
     <script>
       import { initScrollReveal } from '../scripts/motion';

@@ -1,5 +1,10 @@
 ---
-import { site } from '../data/site';
+import { getSite } from '../data/site';
+import { resolveLocale, t } from '../i18n/ui';
+
+const locale = resolveLocale(Astro.currentLocale);
+const site = getSite(locale);
+const copy = t(locale);
 ---
 
 <section class="hero" aria-labelledby="hero-brand">
@@ -11,7 +16,7 @@ import { site } from '../data/site';
     <p class="hero__manifesto">{site.hero.manifesto}</p>
     <p class="hero__support">{site.hero.support}</p>
 
-    <div class="hero__domains" role="group" aria-label="Archive domains">
+    <div class="hero__domains" role="group" aria-label={copy.archiveDomainsAria}>
       {
         site.domains.map((domain) => (
           <button
@@ -20,7 +25,7 @@ import { site } from '../data/site';
             data-domain-filter={domain}
             aria-pressed={domain === 'all' ? 'true' : 'false'}
           >
-            {domain === 'all' ? 'All' : domain}
+            {domain === 'all' ? copy.allDomains : domain}
           </button>
         ))
       }

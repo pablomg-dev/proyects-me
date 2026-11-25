@@ -1,13 +1,17 @@
 ---
-import { getSocialLinks, site } from '../data/site';
+import { getSocialLinks, getSite } from '../data/site';
+import { resolveLocale, t } from '../i18n/ui';
 
-const links = getSocialLinks();
+const locale = resolveLocale(Astro.currentLocale);
+const site = getSite(locale);
+const copy = t(locale);
+const links = getSocialLinks(locale);
 ---
 
 <section id="out" class="section-pad connect" aria-labelledby="connect-title">
   <div class="container-shell connect__layout js-reveal">
     <div class="connect__copy">
-      <p class="mono-label">Channels</p>
+      <p class="mono-label">{copy.channels}</p>
       <h2 id="connect-title" class="connect__title">{site.connect.title}</h2>
       <p class="connect__lead">{site.connect.description}</p>
     </div>

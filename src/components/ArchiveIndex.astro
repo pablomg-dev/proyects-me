@@ -1,9 +1,15 @@
 ---
-import { site } from '../data/site';
-import { archiveProjects } from '../data/projects';
-import { statusLabel } from '../types/project';
+import { getSite } from '../data/site';
+import { getArchiveProjects } from '../data/projects';
+import { getStatusLabel } from '../types/project';
+import { resolveLocale, t } from '../i18n/ui';
 
-const rows = archiveProjects.map((project, index) => ({
+const locale = resolveLocale(Astro.currentLocale);
+const site = getSite(locale);
+const copy = t(locale);
+const statusLabel = getStatusLabel(locale);
+
+const rows = getArchiveProjects(locale).map((project, index) => ({
   ...project,
   number: String(index + 1).padStart(2, '0'),
 }));
@@ -12,7 +18,7 @@ const rows = archiveProjects.map((project, index) => ({
 <section id="index" class="section-pad archive" aria-labelledby="index-title">
   <div class="container-shell">
     <header class="archive__header js-reveal">
-      <p class="mono-label">Register</p>
+      <p class="mono-label">{copy.register}</p>
       <h2 id="index-title" class="archive__title">{site.index.title}</h2>
       <p class="archive__lead">{site.index.lead}</p>
     </header>
@@ -20,9 +26,9 @@ const rows = archiveProjects.map((project, index) => ({
     <div class="archive__table">
       <div class="archive__head js-reveal" aria-hidden="true">
         <span>#</span>
-        <span>Project</span>
-        <span>Domain</span>
-        <span>Status</span>
+        <span>{copy.project}</span>
+        <span>{copy.domain}</span>
+        <span>{copy.status}</span>
         <span></span>
       </div>
 
@@ -55,7 +61,7 @@ const rows = archiveProjects.map((project, index) => ({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Demo
+                      {copy.demo}
                       <span aria-hidden="true">↗</span>
                     </a>
                   )}
@@ -95,7 +101,7 @@ const rows = archiveProjects.map((project, index) => ({
     </div>
 
     <p class="archive__empty mono-label" data-index-empty hidden>
-      No projects in this domain yet.
+      {copy.emptyDomain}
     </p>
   </div>
 </section>

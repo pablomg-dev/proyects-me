@@ -1,20 +1,23 @@
 ---
-import { site } from '../data/site';
+import { getSite } from '../data/site';
+import { resolveLocale, t } from '../i18n/ui';
 
-const { notes } = site;
+const locale = resolveLocale(Astro.currentLocale);
+const { notes } = getSite(locale);
+const copy = t(locale);
 ---
 
 <section id="notes" class="section-pad notes" aria-labelledby="notes-title">
   <div class="container-shell notes__layout">
     <header class="notes__header js-reveal">
-      <p class="mono-label">Working notes</p>
+      <p class="mono-label">{copy.workingNotes}</p>
       <h2 id="notes-title" class="notes__title">{notes.title}</h2>
       <p class="notes__lead">{notes.body}</p>
     </header>
 
     <div class="notes__body">
-      <div class="notes__threads js-reveal js-reveal-delay-1" aria-label="Open threads">
-        <p class="mono-label notes__block-label">Open threads</p>
+      <div class="notes__threads js-reveal js-reveal-delay-1" aria-label={copy.openThreads}>
+        <p class="mono-label notes__block-label">{copy.openThreads}</p>
         <ul class="notes__thread-list">
           {
             notes.threads.map((thread) => (
@@ -25,7 +28,9 @@ const { notes } = site;
                 <div class="notes__thread-copy">
                   <div class="notes__thread-top">
                     <span class="notes__thread-label">{thread.label}</span>
-                    <span class="notes__thread-badge">{thread.status}</span>
+                    <span class="notes__thread-badge">
+                      {copy.threadStatus[thread.status]}
+                    </span>
                   </div>
                   <p class="notes__thread-detail">{thread.detail}</p>
                 </div>
@@ -38,7 +43,7 @@ const { notes } = site;
       {
         notes.entries.length > 0 && (
           <div class="notes__log-wrap js-reveal js-reveal-delay-2">
-            <p class="mono-label notes__block-label">Recent log</p>
+            <p class="mono-label notes__block-label">{copy.recentLog}</p>
             <ol class="notes__log">
               {notes.entries.map((entry) => (
                 <li class="notes__log-item">

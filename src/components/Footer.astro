@@ -1,8 +1,12 @@
 ---
-import { getSocialLinks, site } from '../data/site';
+import { getSocialLinks, getSite } from '../data/site';
+import { resolveLocale, t } from '../i18n/ui';
 
+const locale = resolveLocale(Astro.currentLocale);
+const site = getSite(locale);
+const copy = t(locale);
 const year = new Date().getFullYear();
-const links = getSocialLinks();
+const links = getSocialLinks(locale);
 ---
 
 <footer class="footer">
@@ -12,7 +16,7 @@ const links = getSocialLinks();
       <p class="footer__note">{site.footer.note}</p>
     </div>
 
-    <nav class="footer__nav" aria-label="Footer">
+    <nav class="footer__nav" aria-label={copy.footerAria}>
       {
         links.map((link) => (
           <a
@@ -28,7 +32,7 @@ const links = getSocialLinks();
 
     <div class="footer__end">
       <a class="footer__top btn-text" href="#top">
-        Top
+        {copy.top}
         <span aria-hidden="true">↑</span>
       </a>
       <p class="footer__copy">© {year} {site.shortName}</p>
