@@ -1,17 +1,15 @@
 ---
 import { getSocialLinks, getSite } from '../data/site';
-import { resolveLocale, t } from '../i18n/ui';
+import { resolveLocale } from '../i18n/ui';
 
 const locale = resolveLocale(Astro.currentLocale);
 const site = getSite(locale);
-const copy = t(locale);
 const links = getSocialLinks(locale);
 ---
 
-<section id="out" class="section-pad connect" aria-labelledby="connect-title">
-  <div class="container-shell connect__layout js-reveal">
+<section id="links" class="section-pad connect" aria-labelledby="connect-title">
+  <div class="container-shell connect__layout">
     <div class="connect__copy">
-      <p class="mono-label">{copy.channels}</p>
       <h2 id="connect-title" class="connect__title">{site.connect.title}</h2>
       <p class="connect__lead">{site.connect.description}</p>
     </div>
@@ -91,8 +89,8 @@ const links = getSocialLinks(locale);
     font-weight: 700;
     letter-spacing: -0.03em;
     transition:
-      color 160ms ease,
-      transform 160ms ease;
+      color 160ms var(--ease-out),
+      transform 140ms var(--ease-out);
   }
 
   .connect__links li:last-child .connect__link {
@@ -100,29 +98,51 @@ const links = getSocialLinks(locale);
   }
 
   .connect__arrow {
-    transition: transform 180ms ease;
+    transition: transform 160ms var(--ease-out);
   }
 
-  .connect__link:hover,
   .connect__link:focus-visible {
     color: var(--color-oxide);
     transform: translateX(3px);
   }
 
-  .connect__link:hover .connect__arrow,
   .connect__link:focus-visible .connect__arrow {
     transform: translate(2px, -2px);
   }
 
+  .connect__link:active {
+    transform: scale(0.985);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .connect__link:hover {
+      color: var(--color-oxide);
+      transform: translateX(3px);
+    }
+
+    .connect__link:hover .connect__arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .connect__link:hover,
-    .connect__link:focus-visible {
+    .connect__link:focus-visible,
+    .connect__link:active {
       transform: none;
     }
 
-    .connect__link:hover .connect__arrow,
     .connect__link:focus-visible .connect__arrow {
       transform: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .connect__link:hover {
+        transform: none;
+      }
+
+      .connect__link:hover .connect__arrow {
+        transform: none;
+      }
     }
   }
 

@@ -96,7 +96,7 @@ const copy: Record<Locale, LocaleCopy> = {
     nav: [
       { label: 'Index', href: '#index' },
       { label: 'Notes', href: '#notes' },
-      { label: 'Out', href: '#out' },
+      { label: 'Links', href: '#links' },
     ],
     hero: {
       kicker: 'Digital Lab Archive',
@@ -149,11 +149,11 @@ const copy: Record<Locale, LocaleCopy> = {
       ],
     },
     connect: {
-      title: 'Out',
+      title: 'Links',
       description: 'Find me on GitHub, X and LinkedIn.',
     },
     footer: {
-      note: 'Independent Developer · Digital Lab Archive',
+      note: 'Independent developer, digital lab archive',
     },
     jobTitle: 'Independent Developer',
   },
@@ -165,7 +165,7 @@ const copy: Record<Locale, LocaleCopy> = {
     nav: [
       { label: 'Índice', href: '#index' },
       { label: 'Notas', href: '#notes' },
-      { label: 'Salida', href: '#out' },
+      { label: 'Enlaces', href: '#links' },
     ],
     hero: {
       kicker: 'Archivo de laboratorio digital',
@@ -218,11 +218,11 @@ const copy: Record<Locale, LocaleCopy> = {
       ],
     },
     connect: {
-      title: 'Salida',
+      title: 'Enlaces',
       description: 'Encontrame en GitHub, X y LinkedIn.',
     },
     footer: {
-      note: 'Desarrollador independiente · Archivo de laboratorio digital',
+      note: 'Desarrollador independiente, archivo de laboratorio digital',
     },
     jobTitle: 'Desarrollador independiente',
   },

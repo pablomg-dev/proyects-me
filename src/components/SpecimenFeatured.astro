@@ -19,10 +19,9 @@ const extraLinks = project.links ?? [];
   id="specimen"
   class="section-pad specimen"
   aria-labelledby="specimen-title"
-  data-project-domain={project.domain}
 >
   <div class="container-shell">
-    <header class="specimen__header js-reveal">
+    <header class="specimen__header">
       <p class="mono-label">{site.specimen.label}</p>
       <div class="specimen__meta">
         <span class="specimen__domain">{project.domain}</span>
@@ -30,7 +29,7 @@ const extraLinks = project.links ?? [];
       </div>
     </header>
 
-    <div class="specimen__frame js-reveal js-reveal-delay-1">
+    <div class="specimen__frame">
       <ProjectVisual
         name={project.name}
         visual={project.visual}
@@ -39,7 +38,7 @@ const extraLinks = project.links ?? [];
       />
     </div>
 
-    <div class="specimen__body js-reveal js-reveal-delay-2">
+    <div class="specimen__body">
       <h2 id="specimen-title" class="specimen__title">{project.name}</h2>
       <p class="specimen__description">{project.description}</p>
 
@@ -68,7 +67,6 @@ const extraLinks = project.links ?? [];
                 rel="noopener noreferrer"
               >
                 {copy.openDemo}
-                <span aria-hidden="true">↗</span>
               </a>
             )}
             {hasGithub && (
@@ -79,7 +77,6 @@ const extraLinks = project.links ?? [];
                 rel="noopener noreferrer"
               >
                 GitHub
-                <span aria-hidden="true">↗</span>
               </a>
             )}
             {extraLinks.map((link) => (
@@ -90,7 +87,6 @@ const extraLinks = project.links ?? [];
                 rel="noopener noreferrer"
               >
                 {link.label}
-                <span aria-hidden="true">↗</span>
               </a>
             ))}
           </div>
@@ -164,7 +160,7 @@ const extraLinks = project.links ?? [];
   .specimen__tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 0.85rem;
+    gap: 0.45rem 1.1rem;
     margin: 0.25rem 0 0;
     padding: 0;
     list-style: none;
@@ -175,12 +171,6 @@ const extraLinks = project.links ?? [];
     font-size: 0.72rem;
     letter-spacing: 0.02em;
     color: var(--color-ink-faint);
-  }
-
-  .specimen__tech li:not(:last-child)::after {
-    content: '·';
-    margin-left: 0.85rem;
-    color: var(--color-paper-line);
   }
 
   .specimen__actions {

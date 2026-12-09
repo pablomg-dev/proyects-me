@@ -16,33 +16,29 @@
   --color-ink: #f4f0e8;
   --color-ink-soft: #c8cdc4;
   --color-ink-faint: #a5aaa1;
-  --color-oxide: #d8794c;
-  --color-oxide-deep: #e39a74;
-  --color-oxide-soft: color-mix(in oklab, #d8794c 16%, transparent);
+  --color-oxide: #d4a259;
+  --color-oxide-deep: #e2bc80;
+  --color-oxide-soft: color-mix(in oklab, #d4a259 14%, transparent);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 
   body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -50,6 +46,23 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 
   ::selection {
@@ -108,13 +121,15 @@
     background-repeat: no-repeat;
     background-size: 100% 1px;
     transition:
-      color 160ms ease,
-      background-size 220ms ease;
+      color 160ms var(--ease-out),
+      background-size 200ms var(--ease-out);
   }
 
-  .text-link:hover {
-    color: var(--color-oxide-deep);
-    background-size: 0 1px;
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+      color: var(--color-oxide-deep);
+      background-size: 0 1px;
+    }
   }
 
   .btn-text {
@@ -128,15 +143,13 @@
     border-bottom: 1px solid var(--color-ink);
     padding-bottom: 0.1rem;
     transition:
-      color 160ms ease,
-      border-color 160ms ease,
-      transform 160ms ease;
+      color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      transform 140ms var(--ease-out);
   }
 
-  .btn-text:hover {
-    color: var(--color-oxide);
-    border-color: var(--color-oxide);
-    transform: translateX(2px);
+  .btn-text:active {
+    transform: scale(0.97);
   }
 
   .btn-text--accent {
@@ -144,45 +157,24 @@
     border-color: var(--color-oxide);
   }
 
-  .btn-text--accent:hover {
-    color: var(--color-oxide-deep);
-    border-color: var(--color-oxide-deep);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-text:hover {
+      color: var(--color-oxide);
+      border-color: var(--color-oxide);
+      transform: translateX(2px);
+    }
+
+    .btn-text--accent:hover {
+      color: var(--color-oxide-deep);
+      border-color: var(--color-oxide-deep);
+    }
   }
 
   /* --- Motion primitives --- */
-  .js-reveal {
-    opacity: 0;
-    transform: translateY(0.85rem);
-    transition:
-      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .js-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .js-reveal-delay-1 {
-    transition-delay: 70ms;
-  }
-
-  .js-reveal-delay-2 {
-    transition-delay: 140ms;
-  }
-
-  .js-reveal-delay-3 {
-    transition-delay: 210ms;
-  }
-
-  .js-reveal-delay-4 {
-    transition-delay: 280ms;
-  }
-
   @keyframes hero-in {
     from {
       opacity: 0;
-      transform: translateY(0.9rem);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -192,41 +184,32 @@
 
   .hero-motion > * {
     opacity: 0;
-    animation: hero-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: hero-in 260ms var(--ease-out) forwards;
   }
 
   .hero-motion > *:nth-child(1) {
-    animation-delay: 40ms;
+    animation-delay: 0ms;
   }
 
   .hero-motion > *:nth-child(2) {
-    animation-delay: 120ms;
+    animation-delay: 40ms;
   }
 
   .hero-motion > *:nth-child(3) {
-    animation-delay: 200ms;
+    animation-delay: 75ms;
   }
 
   .hero-motion > *:nth-child(4) {
-    animation-delay: 280ms;
-  }
-
-  .hero-motion > *:nth-child(5) {
-    animation-delay: 360ms;
+    animation-delay: 105ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .js-reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-
     .hero-motion > * {
       opacity: 1;
       animation: none;
     }
 
+    .btn-text:active,
     .btn-text:hover {
       transform: none;
     }

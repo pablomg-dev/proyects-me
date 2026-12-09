@@ -50,9 +50,9 @@ export const ui = {
     },
     projectStatus: {
       live: 'Live',
-      prototype: 'Prototype · Devnet',
+      prototype: 'Prototype (Devnet)',
       experimental: 'Experimental',
-      'case-study': 'Case Study · Private',
+      'case-study': 'Case Study (Private)',
       private: 'Private',
     },
   },
@@ -84,9 +84,9 @@ export const ui = {
     },
     projectStatus: {
       live: 'En vivo',
-      prototype: 'Prototipo · Devnet',
+      prototype: 'Prototipo (Devnet)',
       experimental: 'Experimental',
-      'case-study': 'Caso de estudio · Privado',
+      'case-study': 'Caso de estudio (Privado)',
       private: 'Privado',
     },
   },

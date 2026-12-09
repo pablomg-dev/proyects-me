@@ -77,11 +77,7 @@ const links = getSocialLinks(locale);
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.04em;
-    transition: color 160ms ease;
-  }
-
-  .footer__nav a:hover {
-    color: var(--color-oxide);
+    transition: color 160ms var(--ease-out);
   }
 
   .footer__end {
@@ -90,8 +86,14 @@ const links = getSocialLinks(locale);
     justify-items: start;
   }
 
-  .footer__top:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .footer__nav a:hover {
+      color: var(--color-oxide);
+    }
+
+    .footer__top:hover {
+      transform: translateY(-2px);
+    }
   }
 
   @media (min-width: 720px) {

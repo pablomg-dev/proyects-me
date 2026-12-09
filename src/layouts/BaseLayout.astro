@@ -58,7 +58,7 @@ const jsonLd = {
 <html lang={meta.html}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -118,11 +118,6 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#main">{copy.skipToContent}</a>
     <slot />
-    <script>
-      import { initScrollReveal } from '../scripts/motion';
-
-      initScrollReveal();
-    </script>
   </body>
 </html>
 
@@ -130,17 +125,18 @@ const jsonLd = {
   .skip-link {
     position: absolute;
     left: 1rem;
-    top: -3rem;
+    top: 1rem;
     z-index: 100;
     padding: 0.55rem 0.85rem;
     background: var(--color-ink);
     color: var(--color-paper);
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    transition: top 160ms ease;
+    transform: translateY(-200%);
+    transition: transform 160ms var(--ease-out);
   }
 
   .skip-link:focus {
-    top: 1rem;
+    transform: translateY(0);
   }
 </style>

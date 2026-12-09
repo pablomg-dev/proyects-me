@@ -9,14 +9,13 @@ const copy = t(locale);
 
 <section id="notes" class="section-pad notes" aria-labelledby="notes-title">
   <div class="container-shell notes__layout">
-    <header class="notes__header js-reveal">
-      <p class="mono-label">{copy.workingNotes}</p>
+    <header class="notes__header">
       <h2 id="notes-title" class="notes__title">{notes.title}</h2>
       <p class="notes__lead">{notes.body}</p>
     </header>
 
     <div class="notes__body">
-      <div class="notes__threads js-reveal js-reveal-delay-1" aria-label={copy.openThreads}>
+      <div class="notes__threads" aria-label={copy.openThreads}>
         <p class="mono-label notes__block-label">{copy.openThreads}</p>
         <ul class="notes__thread-list">
           {
@@ -42,7 +41,7 @@ const copy = t(locale);
 
       {
         notes.entries.length > 0 && (
-          <div class="notes__log-wrap js-reveal js-reveal-delay-2">
+          <div class="notes__log-wrap">
             <p class="mono-label notes__block-label">{copy.recentLog}</p>
             <ol class="notes__log">
               {notes.entries.map((entry) => (
@@ -123,6 +122,7 @@ const copy = t(locale);
   }
 
   .notes__pulse {
+    position: relative;
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
@@ -133,8 +133,15 @@ const copy = t(locale);
   .notes__thread.is-active .notes__pulse {
     background: var(--color-oxide);
     opacity: 1;
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-oxide) 45%, transparent);
-    animation: note-pulse 2s ease-out infinite;
+  }
+
+  .notes__thread.is-active .notes__pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-oxide);
+    animation: note-pulse 2s var(--ease-out) infinite;
   }
 
   .notes__thread-copy {
@@ -200,27 +207,13 @@ const copy = t(locale);
     bottom: 1.15rem;
     width: 2px;
     background: var(--color-paper-line);
-    transform: scaleY(0);
-    transform-origin: top center;
-    transition: transform 420ms ease;
+    transition: background-color 160ms var(--ease-out);
   }
 
-  .notes__log-wrap.is-visible .notes__log-item::before,
-  .notes__log-item:hover::before {
-    transform: scaleY(1);
-    background: var(--color-oxide);
-  }
-
-  .notes__log-wrap.is-visible .notes__log-item:nth-child(1)::before {
-    transition-delay: 80ms;
-  }
-
-  .notes__log-wrap.is-visible .notes__log-item:nth-child(2)::before {
-    transition-delay: 160ms;
-  }
-
-  .notes__log-wrap.is-visible .notes__log-item:nth-child(3)::before {
-    transition-delay: 240ms;
+  @media (hover: hover) and (pointer: fine) {
+    .notes__log-item:hover::before {
+      background: var(--color-oxide);
+    }
   }
 
   .notes__date {
@@ -239,13 +232,13 @@ const copy = t(locale);
 
   @keyframes note-pulse {
     0% {
-      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-oxide) 45%, transparent);
+      transform: scale(1);
+      opacity: 0.55;
     }
-    70% {
-      box-shadow: 0 0 0 8px transparent;
-    }
+    70%,
     100% {
-      box-shadow: 0 0 0 0 transparent;
+      transform: scale(2.6);
+      opacity: 0;
     }
   }
 
@@ -258,13 +251,9 @@ const copy = t(locale);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .notes__thread.is-active .notes__pulse {
+    .notes__thread.is-active .notes__pulse::after {
       animation: none;
-    }
-
-    .notes__log-item::before {
-      transform: scaleY(1);
-      transition: none;
+      opacity: 0;
     }
   }
 </style>
